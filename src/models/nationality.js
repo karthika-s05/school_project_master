@@ -46,6 +46,10 @@ module.exports = {
    * SP signature: InsertOrUpdateNationality(id, code, name, administrationId)
    */
   createNationality: async (id, code, name, administrationId, callback) => {
+    console.log("id", id);
+    console.log("code", code);
+    console.log("name", name);
+    console.log("administrationId", administrationId);
     try {
       const result = await queryAsync(
         `CALL InsertOrUpdateNationality(?, ?, ?, ?)`,

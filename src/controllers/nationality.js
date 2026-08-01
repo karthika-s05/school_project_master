@@ -38,6 +38,7 @@ module.exports = {
   createNationality: async (req, res) => {
     const id = req.body.id ?? 0;
     const { name, code } = req.body;
+    console.log("req.body", req.body);
     const administrationId = req.user.administrationId;
 
     try {
@@ -49,7 +50,6 @@ module.exports = {
         });
       }
 
-      // Model / SP expect (id, code, name, administrationId) — do not swap.
       await nationalityModel.createNationality(
         id,
         code,
